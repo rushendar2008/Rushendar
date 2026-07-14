@@ -1,0 +1,42 @@
+# AI Vision System Settings
+system:
+  camera_source: 0 # Use "0" for default webcam, or a video file path/RTSP stream URL
+  output_dir: "outputs"
+  logs_dir: "logs"
+
+detection:
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  classes: [0, 2, 67] # 0: person, 2: car, 67: cell phone (COCO classes)
+  model_path: "yolo11n.pt" # Default model
+  face_model: "mediapipe" # 'mediapipe' or path to yolo face model
+  fire_model: "" # Path to fire/smoke model, leave empty to disable
+  deepfake_enabled: true
+  deepfake_model_path: "models/faceforensics_models/faceforensics++_models_subset/face_detection/xception/all_c23.p"
+
+tracker:
+  type: "bytetrack.yaml" # or "botsort.yaml"
+  history: 30
+
+zones:
+  # Polygon points for intrusion detection [(x1,y1), (x2,y2), ...]
+  # You can adjust these depending on your camera resolution
+  intrusion_polygon:
+    - [100, 100]
+    - [500, 100]
+    - [500, 400]
+    - [100, 400]
+  
+  # Line for counting people [x1, y1, x2, y2]
+  counting_line: [10, 200, 600, 200]
+
+alerts:
+  desktop_notifications: true
+  email_notifications: false
+  alert_cooldown: 10 # Seconds between alerts for the same event
+  email_settings:
+    smtp_server: "smtp.gmail.com"
+    smtp_port: 587
+    sender_email: "your_email@gmail.com"
+    sender_password: "your_app_password"
+    receiver_email: "receiver@gmail.com"

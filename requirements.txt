@@ -1,0 +1,7 @@
+ultralytics>=8.3.0
+opencv-python
+customtkinter
+plyer
+shapely
+pyyaml
+mediapipe

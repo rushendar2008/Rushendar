@@ -1,0 +1,16 @@
+# Custom Dataset Configuration for YOLO11
+
+path: f:/Cam/dataset  # Dataset root directory
+train: images/train   # Train images (relative to 'path')
+val: images/val       # Validation images (relative to 'path')
+
+# Classes
+# Update this list to match the classes you are training for.
+# For example, if you are training a model to detect "Fire" and "Smoke":
+# names:
+#   0: fire
+#   1: smoke
+
+names:
+  0: custom_object_1
+  1: custom_object_2
